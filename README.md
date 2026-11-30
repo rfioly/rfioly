@@ -15,6 +15,6 @@ I build tools that let a program drive a GUI it was never given an API for.
 Two things I keep running into, in case they save you an afternoon:
 
 - **Unreal's Python Remote Execution connects backwards.** You do not connect to the editor; you listen, send an `open_connection` over UDP, and the editor dials *you*. Any client that calls `socket.connect()` will hang forever.
-- **`MulticastBindAddress` is one value used as three.** Bind address, join interface, and egress interface, all from a single setting that defaults to `127.0.0.1` in 5.8 — so on a default install the discovery ping only ever goes out on loopback.
+- **`MulticastBindAddress` is one value used as three** — bind address, join interface, and egress interface — and it defaults to `127.0.0.1` in 5.8. The TTL defaults to `0`, which per the engine's own comment means *local host only*. So "remote" execution is machine-local on two independent settings out of the box.
 
-Both are written up with the source-level evidence in [ue5-editor-agent's README](https://github.com/rfioly/ue5-editor-agent#two-protocol-traps-dug-out-of-the-engine-source).
+All of them are written up with source line numbers in [ue-remote-exec's docs](https://github.com/rfioly/ue-remote-exec/blob/main/docs/two-protocol-traps.md).
