@@ -2,6 +2,8 @@
 
 I build execution runtimes, evaluation tools, and bridges for LLM agents.
 
+**[contextd](https://github.com/rfioly/contextd)** — diagnosable hybrid retrieval and context packing engine (PostgreSQL `pgvector` HNSW, BM25 + RRF, Rerank, ContextPacker with explicit drop reasons, 4-layer deterministic error attribution, thin stdio MCP server, and Vue 3 waterfall console). Measured `452.84 chunks/s` ingest, `17.45–19.17 QPS` up to 50 concurrency (0% errors), and `6.33 QPS` (P50 `706.88 ms`) on Bailian `text-embedding-v4` + `qwen3-rerank`.
+
 **[agentd](https://github.com/rfioly/agentd)** — multi-tenant AI agent execution platform (FastAPI, ARQ, PostgreSQL 16, Redis 7, Docker sandbox with ext4 project quotas, Prometheus/Grafana, Vue 3 SSE console). Supports OpenAI-compatible models, fencing-token crash recovery, SSRF-guarded tools, and direct export to `trace2eval`. Measured 88.3 req/s submit, 8.37 task/s end-to-end with container isolation, 264 ms median container run.
 
 **[trace2eval](https://github.com/rfioly/trace2eval)** — turn production LLM traces into a deterministic regression test set (`pip install trace2eval-cli`), so a prompt change that fixes one case does not quietly break eleven others. Zero third-party dependencies.
